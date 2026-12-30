@@ -1,0 +1,633 @@
+{
+ "name": "GirthBounds",
+ "problem": 626,
+ "python_certificate_mapping": "not applicable (no Python certificates)",
+ "claim": "PARTIAL (upper bounds only; Erdos #626 itself is NOT resolved)",
+ "toolchain": "leanprover/lean4:v4.37.1",
+ "dependencies": {
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+  "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+  "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+  "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+  "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+  "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+  "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+  "Cli": "34f029c3662d55f9d83b8231c636030769aaa555"
+ },
+ "build_commands": [
+  "lake exe cache get   # external users; not run here, local Mathlib cache was reused",
+  "lake build"
+ ],
+ "verification": {
+  "cold_build": {
+   "where": "fresh copy of the sources with no .lake/build; .lake/packages symlinked to the existing Mathlib cache",
+   "start_utc": "2026-12-30T06:30:18Z",
+   "end_utc": "2026-12-30T06:31:39Z",
+   "exit_status": 0,
+   "result": "Build completed successfully (6761 jobs)."
+  },
+  "axiom_audit": {
+   "declarations_checked": 60,
+   "axioms_seen": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "exit_status": 0
+  },
+  "forbidden_token_scan": {
+   "tokens": "sorry admit native_decide axiom unsafe implemented_by extern ofReduceBool set_option macro elab skipKernel",
+   "hits": 0
+  },
+  "definitions_g_h_match_formal_conjectures_text": true
+ },
+ "public_theorems": [
+  {
+   "name": "GirthBounds.induce_colorable_iff",
+   "module": "GirthBounds.Core",
+   "statement": "induce_colorable_iff (G : SimpleGraph V) (S : Finset V) {q : ℕ} (hq : 0 < q) : (G.induce (S : Set V)).Colorable q ↔ ∃ c : V → Fin q, ColorsOn G S c",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.extend_coloring",
+   "module": "GirthBounds.Core",
+   "statement": "extend_coloring [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] {S : Finset V} {v : V} {q : ℕ} {c : V → Fin q} (hc : ColorsOn G (S.erase v) c) (hdeg : #{w ∈ S | G.Adj v w} < q) : ∃ c' : V → Fin q, ColorsOn G S c'",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.exists_chromatic_core",
+   "module": "GirthBounds.Core",
+   "statement": "exists_chromatic_core [Fintype V] (G : SimpleGraph V) {q : ℕ} (hq : 0 < q) (hG : ¬ G.Colorable q) : ∃ S : Finset V, S.Nonempty ∧ ¬ (G.induce (S : Set V)).Colorable q ∧ ∀ v : (S : Set V), q ≤ ((G.induce (S : Set V)).neighborSet v).ncard",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.egirth_le_egirth_induce",
+   "module": "GirthBounds.Core",
+   "statement": "egirth_le_egirth_induce (G : SimpleGraph V) (S : Set V) : G.egirth ≤ (G.induce S).egirth",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.card_core_le",
+   "module": "GirthBounds.Core",
+   "statement": "card_core_le [Fintype V] (S : Finset V) : Nat.card (S : Set V) ≤ Fintype.card V",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.exists_cycle_of_fork",
+   "module": "GirthBounds.Moore",
+   "statement": "exists_cycle_of_fork {x a b : V} (ha : G.Adj x a) (hb : G.Adj x b) (hab : a ≠ b) (w : G.Walk a b) (hx : x ∉ w.support) : ∃ c : G.Walk x x, c.IsCycle ∧ c.length ≤ w.length + 2",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.notMem_support_of_length_le_edist",
+   "module": "GirthBounds.Moore",
+   "statement": "notMem_support_of_length_le_edist {u x a : V} (p : G.Walk u a) (hxa : x ≠ a) (h : (p.length : ℕ∞) ≤ G.edist u x) : x ∉ p.support",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.near_neighbor_unique",
+   "module": "GirthBounds.Moore",
+   "statement": "near_neighbor_unique {t : ℕ} (hg : ((2 * t + 2 : ℕ) : ℕ∞) < G.egirth) {u x a b : V} (hx : (t : ℕ∞) ≤ G.edist u x) (ha : G.Adj x a) (hb : G.Adj x b) (hat : G.edist u a ≤ t) (hbt : G.edist u b ≤ t) : a = b",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.edist_le_add_one_of_adj",
+   "module": "GirthBounds.Moore",
+   "statement": "edist_le_add_one_of_adj {u x a : V} (h : G.Adj x a) : G.edist u a ≤ G.edist u x + 1",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.mem_layer",
+   "module": "GirthBounds.Moore",
+   "statement": "mem_layer {u x : V} {t : ℕ} : x ∈ layer G u t ↔ G.edist u x = t",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.card_layer_zero",
+   "module": "GirthBounds.Moore",
+   "statement": "card_layer_zero (u : V) : #(layer G u 0) = 1",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.card_layer_one",
+   "module": "GirthBounds.Moore",
+   "statement": "card_layer_one [DecidableRel G.Adj] (u : V) : #(layer G u 1) = G.degree u",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.disjoint_layer",
+   "module": "GirthBounds.Moore",
+   "statement": "disjoint_layer (u : V) {s t : ℕ} (hst : s ≠ t) : Disjoint (layer G u s) (layer G u t)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.card_layer_succ",
+   "module": "GirthBounds.Moore",
+   "statement": "card_layer_succ [DecidableRel G.Adj] {d t : ℕ} (hd : ∀ v, d ≤ G.degree v) (hg : ((2 * t + 2 : ℕ) : ℕ∞) < G.egirth) (u : V) : #(layer G u t) * (d - 1) ≤ #(layer G u (t + 1))",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.pow_le_card_layer",
+   "module": "GirthBounds.Moore",
+   "statement": "pow_le_card_layer [DecidableRel G.Adj] {d r : ℕ} (hd : ∀ v, d ≤ G.degree v) (hg : ((2 * r : ℕ) : ℕ∞) < G.egirth) (u : V) : (d - 1) ^ r ≤ #(layer G u r)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.mul_pow_le_card_layer_succ",
+   "module": "GirthBounds.Moore",
+   "statement": "mul_pow_le_card_layer_succ [DecidableRel G.Adj] {d r : ℕ} (hd : ∀ v, d ≤ G.degree v) (hg : ((2 * (r + 1) : ℕ) : ℕ∞) < G.egirth) (u : V) : d * (d - 1) ^ r ≤ #(layer G u (r + 1))",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.sum_card_layer_le",
+   "module": "GirthBounds.Moore",
+   "statement": "sum_card_layer_le (u : V) (r : ℕ) : ∑ i ∈ range r, #(layer G u i) ≤ Fintype.card V",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.moore_bound_sum",
+   "module": "GirthBounds.Moore",
+   "statement": "moore_bound_sum [Nonempty V] [DecidableRel G.Adj] {d r : ℕ} (hd : ∀ v, d ≤ G.degree v) (hg : ((2 * r : ℕ) : ℕ∞) < G.egirth) : 1 + d * ∑ i ∈ range r, (d - 1) ^ i ≤ Fintype.card V",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.moore_bound",
+   "module": "GirthBounds.Moore",
+   "statement": "moore_bound [Nonempty V] [DecidableRel G.Adj] {d r : ℕ} (hd : ∀ v, d ≤ G.degree v) (hg : ((2 * r : ℕ) : ℕ∞) < G.egirth) : (d - 1) ^ r ≤ Fintype.card V",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.moore_bound_of_no_short_cycle",
+   "module": "GirthBounds.Moore",
+   "statement": "moore_bound_of_no_short_cycle [Nonempty V] [DecidableRel G.Adj] {d r : ℕ} (hd : ∀ v, d ≤ G.degree v) (hc : ∀ (v : V) (c : G.Walk v v), c.IsCycle → ¬ c.length ≤ 2 * r) : (d - 1) ^ r ≤ Fintype.card V",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.exists_pred_of_edist",
+   "module": "GirthBounds.Moore",
+   "statement": "exists_pred_of_edist {u x : V} {t : ℕ} (h : G.edist u x = ((t + 1 : ℕ) : ℕ∞)) : ∃ a, G.Adj x a ∧ G.edist u a = t",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.edist_ne_of_adj",
+   "module": "GirthBounds.Moore",
+   "statement": "edist_ne_of_adj {r : ℕ} (hg : ((2 * r + 1 : ℕ) : ℕ∞) < G.egirth) {u v : V} (huv : G.Adj u v) {t : ℕ} (ht : t ≤ r) (x : V) (hu : G.edist u x = t) (hv : G.edist v x = t) : False",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.moore_bound_edge",
+   "module": "GirthBounds.Moore",
+   "statement": "moore_bound_edge [Nonempty V] [DecidableRel G.Adj] {d r : ℕ} (hd1 : 1 ≤ d) (hd : ∀ v, d ≤ G.degree v) (hg : ((2 * r + 1 : ℕ) : ℕ∞) < G.egirth) : 2 * (d - 1) ^ r ≤ Fintype.card V",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.le_log_div_log",
+   "module": "GirthBounds.Logarithmic",
+   "statement": "le_log_div_log {b n r : ℕ} (hb : 2 ≤ b) (h : b ^ r ≤ n) : (r : ℝ) ≤ Real.log n / Real.log b",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.girth_le_of_pow_le",
+   "module": "GirthBounds.Logarithmic",
+   "statement": "girth_le_of_pow_le {b n g : ℕ} (hb : 2 ≤ b) (h : b ^ ((g - 1) / 2) ≤ n) : (g : ℝ) ≤ 2 * Real.log n / Real.log b + 2",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.girth_div_log_le_of_pow_le",
+   "module": "GirthBounds.Logarithmic",
+   "statement": "girth_div_log_le_of_pow_le {b n g : ℕ} (hb : 2 ≤ b) (hn : 2 ≤ n) (h : b ^ ((g - 1) / 2) ≤ n) : (g : ℝ) / Real.log n ≤ 2 / Real.log b + 2 / Real.log n",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.le_of_pow_half_le",
+   "module": "GirthBounds.Logarithmic",
+   "statement": "le_of_pow_half_le {b n m : ℕ} (hb : 2 ≤ b) (h : b ^ (m / 2) ≤ n) : (m : ℝ) ≤ 2 * Real.log n / Real.log b + 1",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.le_of_pow_half_le_of_odd",
+   "module": "GirthBounds.Logarithmic",
+   "statement": "le_of_pow_half_le_of_odd {b n m : ℕ} (hb : 2 ≤ b) (h : b ^ (m / 2) ≤ n) (hodd : m % 2 = 1 → 2 * b ^ (m / 2) ≤ n) : (m : ℝ) ≤ 2 * Real.log n / Real.log b + max 0 (1 - 2 * Real.log 2 / Real.log b)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.chromatic_moore",
+   "module": "GirthBounds.Extremal",
+   "statement": "chromatic_moore [Fintype V] (G : SimpleGraph V) {q m : ℕ} (hq : 0 < q) (hG : ¬ G.Colorable q) (hg : (m : ℕ∞) < G.egirth) : (q - 1) ^ (m / 2) ≤ Fintype.card V ∧ (m % 2 = 1 → 2 * (q - 1) ^ (m / 2) ≤ Fintype.card V)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.not_colorable_pred",
+   "module": "GirthBounds.Extremal",
+   "statement": "not_colorable_pred {G : SimpleGraph V} {k : ℕ} (hk : 1 ≤ k) (h : G.chromaticNumber = k) : ¬ G.Colorable (k - 1)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.pow_le_card_of_chromaticNumber",
+   "module": "GirthBounds.Extremal",
+   "statement": "pow_le_card_of_chromaticNumber [Fintype V] (G : SimpleGraph V) {k m : ℕ} (hk : 4 ≤ k) (hG : G.chromaticNumber = k) (hg : (m : ℕ∞) < G.egirth) : (k - 2) ^ (m / 2) ≤ Fintype.card V ∧ (m % 2 = 1 → 2 * (k - 2) ^ (m / 2) ≤ Fintype.card V)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.girth_le_of_chromaticNumber",
+   "module": "GirthBounds.Extremal",
+   "statement": "girth_le_of_chromaticNumber [Fintype V] (G : SimpleGraph V) {k γ : ℕ} (hk : 4 ≤ k) (hG : G.chromaticNumber = k) (hγ : 1 ≤ γ) (hg : (γ : ℕ∞) ≤ G.egirth) : (γ : ℝ) ≤ 2 * Real.log (Fintype.card V) / Real.log ((k : ℝ) - 2) + 2 ∧ (γ : ℝ) / Real.log (Fintype.card V) ≤ 2 / Real.log ((k : ℝ) - 2) + 2 / Real.log (Fintype.card V)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.eventually_div_le_add_div",
+   "module": "GirthBounds.Extremal",
+   "statement": "eventually_div_le_add_div (hb : Tendsto b l atTop) (hfb : ∀ᶠ i in l, f i ≤ A * b i + C) : ∀ᶠ i in l, f i / b i ≤ A + C / b i",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.isBoundedUnder_div",
+   "module": "GirthBounds.Extremal",
+   "statement": "isBoundedUnder_div (hb : Tendsto b l atTop) (hfb : ∀ᶠ i in l, f i ≤ A * b i + C) : l.IsBoundedUnder (· ≤ ·) fun i => f i / b i",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.eventually_div_nonneg",
+   "module": "GirthBounds.Extremal",
+   "statement": "eventually_div_nonneg (hb : Tendsto b l atTop) (hf : ∀ᶠ i in l, 0 ≤ f i) : ∀ᶠ i in l, 0 ≤ f i / b i",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.limsup_div_le_of_eventually_le_mul_add",
+   "module": "GirthBounds.Extremal",
+   "statement": "limsup_div_le_of_eventually_le_mul_add [l.NeBot] (hb : Tendsto b l atTop) (hf : ∀ᶠ i in l, 0 ≤ f i) (hfb : ∀ᶠ i in l, f i ≤ A * b i + C) : limsup (fun i => f i / b i) l ≤ A",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.liminf_limsup_div_bounds",
+   "module": "GirthBounds.Extremal",
+   "statement": "liminf_limsup_div_bounds [l.NeBot] (hb : Tendsto b l atTop) (hf : ∀ᶠ i in l, 0 ≤ f i) (hfb : ∀ᶠ i in l, f i ≤ A * b i + C) : 0 ≤ liminf (fun i => f i / b i) l ∧ liminf (fun i => f i / b i) l ≤ limsup (fun i => f i / b i) l ∧ limsup (fun i => f i / b i) l ≤ A",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.tendsto_log_natCast_atTop",
+   "module": "GirthBounds.Extremal",
+   "statement": "tendsto_log_natCast_atTop : Tendsto (fun n : ℕ => Real.log (n : ℝ)) atTop atTop",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.natCast_sSup_le",
+   "module": "GirthBounds.Extremal",
+   "statement": "natCast_sSup_le {s : Set ℕ} {B : ℝ} (hB : 0 ≤ B) (hs : ∀ m ∈ s, (m : ℝ) ≤ B) : ((sSup s : ℕ) : ℝ) ≤ B",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.g_le_refined",
+   "module": "GirthBounds.Extremal",
+   "statement": "g_le_refined {k : ℕ} (hk : 4 ≤ k) (n : ℕ) : (g k n : ℝ) ≤ 2 * Real.log n / Real.log ((k : ℝ) - 2) + max 0 (1 - 2 * Real.log 2 / Real.log ((k : ℝ) - 2))",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.g_le",
+   "module": "GirthBounds.Extremal",
+   "statement": "g_le {k : ℕ} (hk : 4 ≤ k) (n : ℕ) : (g k n : ℝ) ≤ 2 * Real.log n / Real.log ((k : ℝ) - 2) + 1",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.g_le_of_le_six",
+   "module": "GirthBounds.Extremal",
+   "statement": "g_le_of_le_six {k : ℕ} (hk : 4 ≤ k) (hk6 : k ≤ 6) (n : ℕ) : (g k n : ℝ) ≤ 2 * Real.log n / Real.log ((k : ℝ) - 2)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.erdos_upper",
+   "module": "GirthBounds.Extremal",
+   "statement": "erdos_upper : ∀ k : ℕ, 4 ≤ k → ∀ᶠ n : ℕ in atTop, (g k n : ℝ) ≤ 2 * Real.log n / Real.log ((k : ℝ) - 2) + 1",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.limit_le",
+   "module": "GirthBounds.Extremal",
+   "statement": "limit_le {k : ℕ} (hk : 4 ≤ k) {L : ℝ} (hL : Tendsto (fun n : ℕ => (g k n : ℝ) / Real.log n) atTop (𝓝 L)) : L ≤ 2 / Real.log ((k : ℝ) - 2)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.g_div_log_bounds",
+   "module": "GirthBounds.Extremal",
+   "statement": "g_div_log_bounds {k : ℕ} (hk : 4 ≤ k) : 0 ≤ liminf (fun n : ℕ => (g k n : ℝ) / Real.log n) atTop ∧ liminf (fun n : ℕ => (g k n : ℝ) / Real.log n) atTop ≤ limsup (fun n : ℕ => (g k n : ℝ) / Real.log n) atTop ∧ limsup (fun n : ℕ => (g k n : ℝ) / Real.log n) atTop ≤ 2 / Real.log ((k : ℝ) - 2)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.limsup_g_div_log_le",
+   "module": "GirthBounds.Extremal",
+   "statement": "limsup_g_div_log_le {k : ℕ} (hk : 4 ≤ k) : limsup (fun n : ℕ => (g k n : ℝ) / Real.log n) atTop ≤ 2 / Real.log ((k : ℝ) - 2)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.h_two_mul_le",
+   "module": "GirthBounds.Extremal",
+   "statement": "h_two_mul_le {r : ℕ} (hr : 1 ≤ r) (n : ℕ) : (h (2 * r) n : ℝ) ≤ (n : ℝ) ^ (1 / (r : ℝ)) + 2",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.not_adj_of_mem_layer",
+   "module": "GirthBounds.Peeling",
+   "statement": "not_adj_of_mem_layer [Fintype V] {G : SimpleGraph V} {t : ℕ} (hg : ((2 * t + 1 : ℕ) : ℕ∞) < G.egirth) {u x y : V} (hx : x ∈ layer G u t) (hy : y ∈ layer G u t) : ¬ G.Adj x y",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.exists_large_indep",
+   "module": "GirthBounds.Peeling",
+   "statement": "exists_large_indep [Fintype V] (G : SimpleGraph V) {q t : ℕ} (hq : 0 < q) (hG : ¬ G.Colorable q) (hg : ((2 * t + 1 : ℕ) : ℕ∞) < G.egirth) : ∃ I : Finset V, (∀ x ∈ I, ∀ y ∈ I, ¬ G.Adj x y) ∧ (q - 1) ^ t ≤ #I",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.exists_peeling_coloring",
+   "module": "GirthBounds.Peeling",
+   "statement": "exists_peeling_coloring (G : SimpleGraph V) {q t : ℕ} (hq : 2 ≤ q) (hg : ((2 * t + 1 : ℕ) : ℕ∞) < G.egirth) (T : Finset V) : ∃ c : V → ℕ, (∀ x ∈ T, c x < q + #T / (q - 1) ^ t) ∧ ∀ x ∈ T, ∀ y ∈ T, G.Adj x y → c x ≠ c y",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.colorable_of_peeling",
+   "module": "GirthBounds.Peeling",
+   "statement": "colorable_of_peeling [Fintype V] (G : SimpleGraph V) {q t : ℕ} (hq : 2 ≤ q) (hg : ((2 * t + 1 : ℕ) : ℕ∞) < G.egirth) : G.Colorable (q + Fintype.card V / (q - 1) ^ t)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.h_two_mul_add_one_le",
+   "module": "GirthBounds.Peeling",
+   "statement": "h_two_mul_add_one_le (t n : ℕ) : (h (2 * t + 1) n : ℝ) ≤ 2 * (n : ℝ) ^ (1 / ((t : ℝ) + 1)) + 2",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.eventually_two_mul_rpow_le",
+   "module": "GirthBounds.Peeling",
+   "statement": "eventually_two_mul_rpow_le {a ε : ℝ} (ha : 0 ≤ a) (hε : 0 < ε) : ∀ᶠ n : ℕ in atTop, 2 * (n : ℝ) ^ a + 2 ≤ (n : ℝ) ^ (a + ε)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.h_upper_odd",
+   "module": "GirthBounds.Peeling",
+   "statement": "h_upper_odd : ∀ m : ℕ, Odd m → ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (h m n : ℝ) ≤ (n : ℝ) ^ (2 / ((m : ℝ) + 1) + ε)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.h_upper_even",
+   "module": "GirthBounds.Peeling",
+   "statement": "h_upper_even : ∀ m : ℕ, Even m → 2 ≤ m → ∀ ε > (0 : ℝ), ∀ᶠ n : ℕ in atTop, (h m n : ℝ) ≤ (n : ℝ) ^ (2 / (m : ℝ) + ε)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  },
+  {
+   "name": "GirthBounds.log_h_div_log_bounds",
+   "module": "GirthBounds.Peeling",
+   "statement": "log_h_div_log_bounds {m : ℕ} (hm : Odd m) : 0 ≤ liminf (fun n : ℕ => Real.log (h m n : ℝ) / Real.log n) atTop ∧ liminf (fun n : ℕ => Real.log (h m n : ℝ) / Real.log n) atTop ≤ limsup (fun n : ℕ => Real.log (h m n : ℝ) / Real.log n) atTop ∧ limsup (fun n : ℕ => Real.log (h m n : ℝ) / Real.log n) atTop ≤ 2 / ((m : ℝ) + 1)",
+   "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ]
+  }
+ ],
+ "scope": "Finite upper bounds for g_k(n) (k>=4) and h^(m)(n), all n; unconditional liminf/limsup intervals for g_k(n)/log n (k>=4) and log h^(m)(n)/log n (m odd). Classical mathematics; no novelty or new asymptotic constant claimed.",
+ "remaining_gaps": [
+  "existence of lim g_k(n)/log n (open)",
+  "existence and value of lim log h^(m)(n)/log n (open)",
+  "lower bounds (Kostochka; Erdos h_lower) not formalized; the liminf is only shown to be >= 0"
+ ],
+ "lean_files": [
+  "GirthBounds.lean",
+  "GirthBounds/Core.lean",
+  "GirthBounds/Moore.lean",
+  "GirthBounds/Logarithmic.lean",
+  "GirthBounds/Extremal.lean",
+  "GirthBounds/Peeling.lean"
+ ],
+ "python_verifiers": [],
+ "sha256": {
+  "GirthBounds.lean": "38f936e8cd712f3e570e37bb0fa40a1daaddb53aea78181e58988f236b897afc",
+  "GirthBounds/Core.lean": "41a0570b644349ec6ae2fe7c9f90ad720f6b164204652cd443a3ea566eca2176",
+  "GirthBounds/Moore.lean": "fdc28cde0543bb08f1162901d0ded568426f52b6e6037195301517053f36ed24",
+  "GirthBounds/Logarithmic.lean": "d323137b999205b4aa166393df538d4630cfd6de3a52f1306813d892631a11cb",
+  "GirthBounds/Extremal.lean": "a6f8229c63ddf836a8e235212b687d879d56b8bfd6cb33928a8b418c54bd5e37",
+  "GirthBounds/Peeling.lean": "382c1d7d5ce18cb30a142001fcb6ae61d4afd71348bafd010cd7868ae6189784",
+  "lakefile.toml": "3a85fe05aa2c1d402bfd3969c6836b9048351e7e0180dda1543cc08c28e901b3",
+  "lake-manifest.json": "90dcd23a162cf35c39e63edba01b69ab92ec6ccb8f76f958e679541379f4d69b",
+  "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+ }
+}
